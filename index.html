@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Озорные ёжики — детская парикмахерская в Краснодаре</title>
+  <meta name="description" content="Детская парикмахерская «Озорные ёжики» в Краснодаре: кресла-машинки, мультики, мыльные пузыри. Казбекская, 7. Запись по телефону и в WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fff7ea;
+      --cream-2: #ffeccf;
+      --plum: #4b2e5e;
+      --plum-soft: #7a5b8e;
+      --violet: #8b5cf6;
+      --sun: #ffb703;
+      --pink: #ff7aa2;
+      --mint: #7ad7c0;
+      --ink: #2c1b38;
+      --display: "Comfortaa", "Segoe UI", sans-serif;
+      --body: "Nunito", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 18px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+    /* Header */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 247, 234, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--cream-2);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 76px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 22px; color: var(--plum); }
+    .logo-mark {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--sun); display: grid; place-items: center;
+      font-size: 22px; line-height: 1;
+    }
+    .logo small { display: block; font-family: var(--body); font-weight: 600; font-size: 11px; color: var(--plum-soft); letter-spacing: 0.02em; margin-top: -4px; }
+    .nav { display: flex; gap: 24px; font-weight: 700; font-size: 15px; color: var(--plum-soft); }
+    .nav a:hover { color: var(--plum); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--violet); color: #fff; border: none; cursor: pointer;
+      font-family: var(--body); font-weight: 800; font-size: 16px;
+      padding: 14px 24px; border-radius: 999px;
+      box-shadow: 0 6px 0 #6d3fd6;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #6d3fd6; }
+    .btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #6d3fd6; }
+    .btn-sun { background: var(--sun); color: var(--ink); box-shadow: 0 6px 0 #d99b00; }
+    .btn-sun:hover { box-shadow: 0 8px 0 #d99b00; }
+    .btn-sun:active { box-shadow: 0 3px 0 #d99b00; }
+
+    /* Hero */
+    .hero { position: relative; padding: 70px 0 90px; overflow: hidden; }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border-radius: 50%; z-index: -1;
+    }
+    .hero::before { width: 460px; height: 460px; background: #ffe0ec; right: -140px; top: -140px; }
+    .hero::after { width: 300px; height: 300px; background: #e5dcff; left: -120px; bottom: -120px; }
+    .hero-inner { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+    .badge {
+      display: inline-block; background: #fff; border: 2px dashed var(--pink);
+      color: var(--plum); font-weight: 800; font-size: 14px;
+      padding: 8px 16px; border-radius: 999px; margin-bottom: 22px;
+    }
+    h1 {
+      font-family: var(--display); font-weight: 700;
+      font-size: clamp(38px, 6vw, 72px); line-height: 1.05; color: var(--plum);
+      letter-spacing: -0.02em;
+    }
+    h1 span { color: var(--violet); }
+    .hero-sub { margin-top: 24px; max-width: 46ch; color: var(--plum-soft); font-size: 19px; font-weight: 600; }
+    .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-note { margin-top: 16px; font-size: 14px; color: var(--plum-soft); }
+
+    .hero-photo {
+      position: relative; background: #fff; border-radius: 32px; padding: 14px;
+      box-shadow: 0 24px 60px rgba(75, 46, 94, 0.18);
+      transform: rotate(2deg);
+    }
+    .hero-photo img { display: block; width: 100%; height: 420px; object-fit: cover; border-radius: 22px; }
+    .hero-sticker {
+      position: absolute; left: -18px; bottom: 34px;
+      background: var(--sun); color: var(--ink); font-family: var(--display); font-weight: 700;
+      font-size: 18px; padding: 14px 20px; border-radius: 16px; transform: rotate(-6deg);
+      box-shadow: 0 8px 0 rgba(44, 27, 56, 0.18);
+    }
+
+    /* Strip */
+    .strip { background: var(--plum); color: #fff; padding: 16px 0; }
+    .strip-inner { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; font-family: var(--display); font-weight: 500; font-size: 15px; }
+    .strip span::before { content: "✦ "; color: var(--sun); }
+
+    /* Sections */
+    .section { padding: 84px 0; }
+    .section h2 {
+      font-family: var(--display); font-weight: 700;
+      font-size: clamp(28px, 4.2vw, 48px); line-height: 1.1; color: var(--plum);
+      letter-spacing: -0.02em; margin-bottom: 40px;
+    }
+    .section h2 em { font-style: normal; color: var(--pink); }
+
+    /* Features */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .feature {
+      background: #fff; border-radius: 26px; padding: 28px 24px;
+      border: 2px solid var(--cream-2);
+      box-shadow: 0 10px 0 var(--cream-2);
+    }
+    .feature-icon {
+      width: 58px; height: 58px; border-radius: 18px;
+      display: grid; place-items: center; font-size: 28px;
+      margin-bottom: 18px; background: #f1ebff;
+    }
+    .feature:nth-child(1) .feature-icon { background: #fff0d2; }
+    .feature:nth-child(2) .feature-icon { background: #ffe1eb; }
+    .feature:nth-child(3) .feature-icon { background: #e1f6ef; }
+    .feature:nth-child(4) .feature-icon { background: #e8e0ff; }
+    .feature:nth-child(5) .feature-icon { background: #ffe9d6; }
+    .feature:nth-child(6) .feature-icon { background: #e2f1ff; }
+    .feature h3 { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--plum); line-height: 1.25; }
+    .feature p { margin-top: 10px; color: var(--plum-soft); font-size: 16px; font-weight: 600; }
+
+    /* Services */
+    .section-tint { background: #f6efff; }
+    .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+    .price-item {
+      background: #fff; border-radius: 20px; padding: 22px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      border: 2px solid #ebe2ff;
+    }
+    .price-item h3 { font-size: 19px; font-weight: 800; color: var(--plum); }
+    .price-item p { font-size: 14px; color: var(--plum-soft); font-weight: 600; margin-top: 2px; }
+    .price-item .price { font-family: var(--display); font-weight: 700; font-size: 22px; color: var(--violet); white-space: nowrap; }
+    .price-note { margin-top: 20px; font-size: 15px; color: var(--plum-soft); font-weight: 600; }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: 220px 220px; gap: 14px; }
+    .gallery a { display: block; border-radius: 24px; overflow: hidden; position: relative; }
+    .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .gallery a:hover img { transform: scale(1.04); }
+    .gallery a:first-child { grid-row: span 2; }
+    .gallery-note { margin-top: 18px; font-size: 15px; color: var(--plum-soft); font-weight: 600; }
+
+    /* Booking */
+    .booking {
+      background: var(--plum); color: #fff; border-radius: 34px;
+      padding: 46px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+      align-items: center;
+    }
+    .booking h2 { color: #fff; margin-bottom: 14px; }
+    .booking h2 em { color: var(--sun); }
+    .booking p { color: #d7c8e4; font-weight: 600; }
+    .contacts { display: grid; gap: 12px; margin-top: 26px; }
+    .contact-row {
+      display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 800;
+    }
+    .contact-row span { width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,0.12); display: grid; place-items: center; font-size: 20px; }
+    .contact-row a:hover { color: var(--sun); }
+    .booking-card {
+      background: var(--cream); color: var(--ink); border-radius: 26px; padding: 30px;
+    }
+    .booking-card h3 { font-family: var(--display); font-weight: 700; font-size: 24px; color: var(--plum); line-height: 1.2; }
+    .booking-card p { color: var(--plum-soft); margin-top: 10px; font-size: 16px; font-weight: 600; }
+    .copy-phone {
+      margin-top: 20px; width: 100%; justify-content: center;
+    }
+
+    /* Footer */
+    .footer { padding: 34px 0 46px; color: var(--plum-soft); font-size: 14px; font-weight: 600; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    .footer a:hover { color: var(--plum); }
+
+    @media (max-width: 900px) {
+      .hero-inner, .booking { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr 1fr; }
+      .price-grid { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 180px 180px 180px; }
+      .gallery a:first-child { grid-column: span 2; grid-row: span 1; }
+      .nav { display: none; }
+      .logo small { display: none; }
+      .hero-photo img { height: 320px; }
+    }
+    @media (max-width: 560px) {
+      .features { grid-template-columns: 1fr; }
+      .booking { padding: 30px 22px; border-radius: 26px; }
+      .header-inner { height: 68px; }
+      .logo { font-size: 18px; }
+      .header-inner .btn { padding: 11px 18px; font-size: 14px; box-shadow: 0 4px 0 #6d3fd6; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top">
+        <span class="logo-mark" aria-hidden="true">🦔</span>
+        <span>Озорные ёжики<small>детская парикмахерская</small></span>
+      </a>
+      <nav class="nav">
+        <a href="#why">Почему мы</a>
+        <a href="#price">Цены</a>
+        <a href="#photos">Фото</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="btn" href="#contacts">Записаться</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <span class="badge">Краснодар · Казбекская, 7 · больше 7 лет с детьми</span>
+          <h1>Стрижка без слёз — <span>с мультиками и пузырями</span></h1>
+          <p class="hero-sub">Детская парикмахерская «Озорные ёжики»: кресла-машинки, любимые мультфильмы, мыльные пузыри и мастера, которые умеют договариваться с малышами.</p>
+          <div class="hero-actions">
+            <a class="btn btn-sun" href="https://wa.me/79882427122" target="_blank" rel="noopener">Записаться в WhatsApp</a>
+            <a class="btn" href="tel:+79882427122">Позвонить</a>
+          </div>
+          <p class="hero-note">Краснодар, ул. Казбекская, 7 (ФМР) · +7 (988) 242-71-22</p>
+        </div>
+        <div class="hero-photo">
+          <img src="cover.jpg" alt="Озорные ёжики — детская парикмахерская в Краснодаре">
+          <span class="hero-sticker">7+ лет с малышами</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="strip">
+      <div class="wrap strip-inner">
+        <span>кресла-машинки</span>
+        <span>мультфильмы</span>
+        <span>мыльные пузыри</span>
+        <span>аквариум с рыбками</span>
+        <span>праздничные причёски</span>
+        <span>опытные мастера</span>
+      </div>
+    </div>
+
+    <section class="section" id="why">
+      <div class="wrap">
+        <h2>Почему дети <em>не боятся</em> и просят ещё</h2>
+        <div class="features">
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">🚗</div>
+            <h3>Кресла-машинки</h3>
+            <p>Ребёнок садится за руль, а стрижка превращается в поездку. Отвлечь внимание проще, чем уговаривать.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">📺</div>
+            <h3>Любимые мультфильмы</h3>
+            <p>Пока на экране история, ножницы успевают сделать своё дело.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">🧼</div>
+            <h3>Мыльные пузыри</h3>
+            <p>Наш способ переключить внимание в самый ответственный момент.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">🐠</div>
+            <h3>Игрушки и аквариум</h3>
+            <p>Много игрушек и настоящий аквариум с рыбками — сюда идут с удовольствием.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">💜</div>
+            <h3>Мастера, которые умеют с детьми</h3>
+            <p>Большой опыт работы с малышами: терпение, понимание и безопасная атмосфера.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">🎀</div>
+            <h3>Праздники и причёски</h3>
+            <p>Дни рождения, выпускные, фотосессии: локоны, косы и безопасное окрашивание.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="price">
+      <div class="wrap">
+        <h2>Цены <em>на услуги</em></h2>
+        <div class="price-grid">
+          <div class="price-item">
+            <div><h3>Детская стрижка</h3><p>Мальчикам и девочкам, любой возраст</p></div>
+            <span class="price">уточняйте</span>
+          </div>
+          <div class="price-item">
+            <div><h3>Модельная стрижка</h3><p>По пожеланию родителей</p></div>
+            <span class="price">от 1 490 ₽</span>
+          </div>
+          <div class="price-item">
+            <div><h3>Праздничная причёска</h3><p>Локоны, косички, выпускной</p></div>
+            <span class="price">уточняйте</span>
+          </div>
+          <div class="price-item">
+            <div><h3>Безопасное окрашивание</h3><p>Для особых случаев</p></div>
+            <span class="price">уточняйте</span>
+          </div>
+        </div>
+        <p class="price-note">Точную стоимость подскажем по телефону — зависит от длины волос и услуги. В WhatsApp тоже отвечаем быстро.</p>
+      </div>
+    </section>
+
+    <section class="section" id="photos">
+      <div class="wrap">
+        <h2>Как у нас <em>уютно</em></h2>
+        <div class="gallery">
+          <a href="https://vk.com/o_ezhiki" target="_blank" rel="noopener"><img src="cover.jpg" alt="Салон «Озорные ёжики»"></a>
+          <a href="https://vk.com/o_ezhiki" target="_blank" rel="noopener"><img src="cover.jpg" alt="Детская парикмахерская"></a>
+          <a href="https://vk.com/o_ezhiki" target="_blank" rel="noopener"><img src="cover.jpg" alt="Кресла-машинки"></a>
+          <a href="https://vk.com/o_ezhiki" target="_blank" rel="noopener"><img src="cover.jpg" alt="Мультфильмы и пузыри"></a>
+          <a href="https://vk.com/o_ezhiki" target="_blank" rel="noopener"><img src="cover.jpg" alt="Праздничные причёски"></a>
+        </div>
+        <p class="gallery-note">Здесь будут ваши лучшие фото из VK — пришлёте, поставлю в галерею.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="wrap">
+        <div class="booking">
+          <div>
+            <h2>Запишитесь <em>на стрижку</em></h2>
+            <p>Позвоните или напишите в WhatsApp — подберём удобное время и подскажем цену.</p>
+            <div class="contacts">
+              <div class="contact-row"><span aria-hidden="true">📍</span><a href="https://yandex.ru/maps/?text=Озорные%20ёжики%20Краснодар%20Казбекская%207" target="_blank" rel="noopener">Краснодар, ул. Казбекская, 7 (ФМР)</a></div>
+              <div class="contact-row"><span aria-hidden="true">📞</span><a href="tel:+79882427122">+7 (988) 242-71-22</a></div>
+              <div class="contact-row"><span aria-hidden="true">💬</span><a href="https://wa.me/79882427122" target="_blank" rel="noopener">WhatsApp: +7 (988) 242-71-22</a></div>
+              <div class="contact-row"><span aria-hidden="true">🌐</span><a href="https://vk.com/o_ezhiki" target="_blank" rel="noopener">vk.com/o_ezhiki</a></div>
+            </div>
+          </div>
+          <div class="booking-card">
+            <h3>Хотите записаться прямо сейчас?</h3>
+            <p>Нажмите кнопку — откроется WhatsApp с готовым сообщением «Здравствуйте! Хочу записать ребёнка на стрижку».</p>
+            <a class="btn copy-phone" href="https://wa.me/79882427122?text=Здравствуйте!%20Хочу%20записать%20ребёнка%20на%20стрижку" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Детская парикмахерская «Озорные ёжики», Краснодар.</span>
+      <span>Сайт сделан за 2 дня — <a href="https://contro908.github.io/justkillmee" target="_blank" rel="noopener">портфолио разработчика</a></span>
+    </div>
+  </footer>
+</body>
+</html>
